@@ -28,6 +28,7 @@
     overflow-x: hidden;
   }
 
+  /* Overlay gradient biar background lebih elegan */
   body::before {
     content: "";
     position: fixed;
@@ -36,6 +37,17 @@
     z-index: 0;
   }
 
+  /* Audio tersembunyi */
+  #bgm {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Efek partikel mengambang */
   .bg-orbs {
     position: fixed;
     inset: 0;
@@ -69,6 +81,7 @@
     text-align: center;
   }
 
+  /* Profile Card 3D */
   .profile-card {
     perspective: 1200px;
     margin-bottom: 35px;
@@ -126,6 +139,7 @@
     text-transform: uppercase;
   }
 
+  /* Link Buttons 3D */
   .links {
     display: flex;
     flex-direction: column;
@@ -230,10 +244,57 @@
     transform: translateX(6px);
   }
 
+  /* Variabel warna tiap tombol */
   .btn-wimdutt { --c1: #ff2d6f; --c2: #ff8a00; --glow: rgba(255,45,111,0.7); }
   .btn-broxxa  { --c1: #7c3aed; --c2: #2563eb; --glow: rgba(124,58,237,0.7); }
   .btn-wa      { --c1: #25d366; --c2: #128c7e; --glow: rgba(37,211,102,0.7); }
 
+  /* Indikator musik (non-interaktif) */
+  .music-badge {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(20,20,35,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    pointer-events: none;
+    user-select: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .music-badge .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .music-badge .bars i {
+    display: block;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg,#ff2d6f,#7c3aed,#00e5ff);
+    border-radius: 2px;
+    animation: bar 0.9s ease-in-out infinite;
+  }
+  .music-badge .bars i:nth-child(2) { animation-delay: 0.15s; }
+  .music-badge .bars i:nth-child(3) { animation-delay: 0.3s; }
+  .music-badge .bars i:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes bar {
+    0%,100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+
+  /* Footer */
   .footer {
     margin-top: 30px;
     color: rgba(255,255,255,0.55);
@@ -245,21 +306,38 @@
     font-weight: 600;
   }
 
+  /* Responsive */
   @media (max-width: 420px) {
     .profile-inner { padding: 24px 15px; }
     .link-btn { padding: 15px 16px; }
     .text-wrap .title { font-size: 0.95rem; }
     .icon { width: 38px; height: 38px; font-size: 18px; }
+    .music-badge { top: 10px; right: 10px; padding: 6px 11px; font-size: 0.62rem; }
   }
 </style>
 </head>
 <body>
+
+  <!-- AUDIO BACKGROUND: autoplay, loop, tidak bisa di-mute -->
+  <audio id="bgm"
+         src="https://img.pixelvault.dev/playground/tmp_64vaw66kyvge.m4a"
+         loop
+         autoplay
+         preload="auto"
+         playsinline></audio>
+
+  <!-- Indikator musik -->
+  <div class="music-badge">
+    <span class="bars"><i></i><i></i><i></i><i></i></span>
+    Music On
+  </div>
 
   <div class="bg-orbs">
     <span></span><span></span><span></span>
   </div>
 
   <div class="container">
+    <!-- Profile Card -->
     <div class="profile-card">
       <div class="profile-inner">
         <div class="avatar">W</div>
@@ -268,7 +346,9 @@
       </div>
     </div>
 
+    <!-- Link Buttons -->
     <div class="links">
+
       <a href="https://sociabuzz.com/wimdutt123/tribe" target="_blank" rel="noopener" class="link-btn btn-wimdutt">
         <div class="icon">👑</div>
         <div class="text-wrap">
@@ -291,159 +371,100 @@
         <div class="icon">💬</div>
         <div class="text-wrap">
           <span class="title">Sl Parker ne</span>
-          <span class="desc">SL PARKER NE</span>
+          <span class="desc"> SL PARKER NE</span>
         </div>
         <span class="arrow">➜</span>
       </a>
+
     </div>
 
-    <div class="footer">© <span>PARKER NE</span></div>
+    <p class="footer">© <span>PARKER NE</span> · All Links</p>
   </div>
 
-  <!-- ============================================================
-       AUDIO BACKSOUND — AUTO PLAY • LOOP • TANPA TOMBOL MUTE
-       ============================================================ -->
-  <audio id="bgm"
-         src="https://img.pixelvault.dev/playground/tmp_64vaw66kyvge.m4a"
-         loop
-         preload="auto"
-         playsinline
-         autoplay
-         crossorigin="anonymous"></audio>
+<script>
+(function () {
+  var audio = document.getElementById('bgm');
+  if (!audio) return;
 
-  <script>
-  (function () {
-    const bgm = document.getElementById('bgm');
+  /* Pastikan selalu loop, volume maksimal, tidak muted */
+  audio.loop = true;
+  audio.autoplay = true;
+  audio.setAttribute('playsinline', '');
+  audio.volume = 1;
+  audio.muted = false;
 
-    /* ---------- 1. Kunci konfigurasi: loop, volume full, tidak mute ---------- */
-    bgm.loop   = true;
-    bgm.autoplay = true;
-    bgm.preload  = 'auto';
-
-    /* ---------- 2. Paksa volume & mute lewat defineProperty (anti ubah) ---------- */
+  function forcePlay() {
     try {
-      Object.defineProperty(bgm, 'volume', {
-        configurable: false,
-        get: function () { return 1.0; },
-        set: function () { /* DIBLOKIR — volume terkunci di 1.0 */ }
-      });
-    } catch (e) { bgm.volume = 1.0; }
-
-    try {
-      Object.defineProperty(bgm, 'muted', {
-        configurable: false,
-        get: function () { return false; },
-        set: function () { /* DIBLOKIR — tidak bisa mute */ }
-      });
-    } catch (e) { bgm.muted = false; }
-
-    /* ---------- 3. Blokir semua fungsi pause() ---------- */
-    try {
-      const _origPause = bgm.pause.bind(bgm);
-      bgm.pause = function () {
-        // Jangan pernah izinkan pause — kalau dipanggil, langsung play lagi
-        if (bgm.paused) bgm.play().catch(function(){});
-      };
+      audio.muted = false;
+      audio.volume = 1;
     } catch (e) {}
-
-    /* ---------- 4. Fungsi inti: paksa lagu terus jalan ---------- */
-    function forcePlay() {
-      bgm.muted = false;
-      if (bgm.paused) {
-        const p = bgm.play();
-        if (p && typeof p.then === 'function') p.catch(function(){});
-      }
+    var p = audio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { /* diblokir browser, tunggu gesture */ });
     }
+  }
 
-    /* ---------- 5. Coba autoplay SEGERA saat halaman dibuka ---------- */
+  /* 1) Coba langsung saat halaman dibuka */
+  forcePlay();
+  window.addEventListener('load', forcePlay);
+  document.addEventListener('DOMContentLoaded', forcePlay);
+
+  /* 2) Buka kunci audio pada interaksi PERTAMA (klik/tap/scroll/tombol) */
+  var unlockEvents = ['pointerdown', 'touchstart', 'mousedown', 'click',
+                      'keydown', 'scroll', 'wheel', 'touchmove', 'touchend'];
+  function unlock() {
     forcePlay();
+    /* tetap terpasang: kalau nanti ke-pause, akan dipaksa jalan lagi */
+  }
+  unlockEvents.forEach(function (ev) {
+    window.addEventListener(ev, unlock, { passive: true, capture: true });
+  });
 
-    /* ---------- 6. Coba lagi saat DOM siap & saat load ---------- */
-    document.addEventListener('DOMContentLoaded', forcePlay);
-    window.addEventListener('load', function () {
-      forcePlay();
-      bgm.load();
-      forcePlay();
-    });
-    window.addEventListener('pageshow', forcePlay);
-
-    /* ---------- 7. Retry interval — tidak berhenti sampai berhasil ---------- */
-    const retry = setInterval(function () {
-      if (!bgm.paused) {
-        // Sudah jalan → tetap pelan-pelan dicek, tapi interval lebih longgar
-      } else {
-        forcePlay();
-      }
-    }, 250);
-
-    /* ---------- 8. Trigger play di SEMUA interaksi (klik link, scroll, dll) ---------- */
-    ['click', 'touchstart', 'pointerdown', 'keydown', 'scroll', 'wheel']
-      .forEach(function (ev) {
-        document.addEventListener(ev, forcePlay, { passive: true, capture: true });
-        window.addEventListener(ev, forcePlay, { passive: true, capture: true });
-      });
-
-    /* ---------- 9. Klik link — pastikan lagu tetap jalan setelah pindah tab ---------- */
-    document.querySelectorAll('.link-btn').forEach(function (a) {
-      a.addEventListener('click', function () {
-        forcePlay();
-        // Beberapa browser pause audio saat tab kehilangan fokus
-        setTimeout(forcePlay, 300);
-        setTimeout(forcePlay, 1000);
-        setTimeout(forcePlay, 2500);
-      });
-    });
-
-    /* ---------- 10. Balik ke tab → lanjutkan lagu ---------- */
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) forcePlay();
-    });
-    window.addEventListener('focus', forcePlay);
-    window.addEventListener('blur', function () {
-      // Saat blur (tab pindah), juga force play agar tidak ada jeda
-      forcePlay();
-    });
-
-    /* ---------- 11. Jika audio berhenti tiba-tiba → restart ---------- */
-    bgm.addEventListener('pause', function () {
-      // Pause terdeteksi → langsung play lagi (anti-mute)
-      setTimeout(forcePlay, 50);
-    });
-    bgm.addEventListener('ended', function () {
-      bgm.currentTime = 0;
-      forcePlay();
-    });
-    bgm.addEventListener('stalled', forcePlay);
-    bgm.addEventListener('suspend', forcePlay);
-    bgm.addEventListener('waiting', forcePlay);
-    bgm.addEventListener('error', function () {
-      // Coba muat ulang sumber jika error
-      bgm.load();
-      forcePlay();
-    });
-
-    /* ---------- 12. Cegah media session dimatikan (mobile) ---------- */
-    if ('mediaSession' in navigator) {
-      try {
-        navigator.mediaSession.setActionHandler('pause', function () {
-          forcePlay();
-        });
-      } catch (e) {}
+  /* 3) Cegah mute / volume dikecilkan */
+  audio.addEventListener('volumechange', function () {
+    if (audio.muted || audio.volume < 1) {
+      audio.muted = false;
+      audio.volume = 1;
     }
+  });
 
-    /* ---------- 13. Coba juga di setiap frame (beberapa browser butuh ini) ---------- */
-    let attempts = 0;
-    const maxAttempts = 120; // ~60 detik
-    const frameRetry = setInterval(function () {
-      if (!bgm.paused || attempts++ > maxAttempts) {
-        clearInterval(frameRetry);
-        return;
-      }
+  /* 4) Cegah pause: kalau di-pause, langsung play lagi */
+  audio.addEventListener('pause', function () {
+    setTimeout(forcePlay, 60);
+  });
+
+  /* 5) Watchdog: cek tiap 800ms, kalau berhenti -> play lagi */
+  setInterval(function () {
+    if (audio.paused || audio.ended) forcePlay();
+  }, 800);
+
+  /* 6) Balik dari tab lain -> lanjut nyanyi */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) forcePlay();
+  });
+  window.addEventListener('focus', forcePlay);
+  window.addEventListener('pageshow', forcePlay);
+
+  /* 7) Klik link -> pastikan musik tetap on (tidak ikut mati) */
+  document.querySelectorAll('.link-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
       forcePlay();
-    }, 500);
+    });
+  });
 
-  })();
-  </script>
+  /* 8) Blokir shortcut mute browser (M) & media keys jika memungkinkan */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if (k === 'm' || k === 'audioVolumeMute' || k === 'mediaplaypause') {
+      e.preventDefault();
+      forcePlay();
+    }
+  });
 
+  /* 9) Cegah kontrol audio muncul (audio memang tersembunyi) */
+  audio.controls = false;
+  audio.removeAttribute('controls');
+})();
+</script>
 </body>
 </html>
