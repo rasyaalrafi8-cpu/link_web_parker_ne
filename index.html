@@ -6,245 +6,102 @@
 <title>PARKER NE</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-  }
-
-  html, body {
-    min-height: 100%;
-  }
-
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  html, body { min-height: 100%; }
   body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px; min-height: 100vh;
     background: #0a0a0f url('https://cdn.zass.in/88jXm9gacb.jpg') center/cover no-repeat fixed;
-    position: relative;
-    overflow-x: hidden;
+    position: relative; overflow-x: hidden;
   }
-
   body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
+    content: ""; position: fixed; inset: 0;
     background: radial-gradient(circle at 50% 0%, rgba(0,0,0,0.35), rgba(0,0,0,0.75));
     z-index: 0;
   }
-
-  .bg-orbs {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
+  .bg-orbs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
   .bg-orbs span {
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.5;
-    animation: float 12s ease-in-out infinite;
+    position: absolute; width: 250px; height: 250px; border-radius: 50%;
+    filter: blur(80px); opacity: 0.5; animation: float 12s ease-in-out infinite;
   }
   .bg-orbs span:nth-child(1) { background: #ff2d6f; top: 10%; left: 5%; }
   .bg-orbs span:nth-child(2) { background: #7c3aed; top: 60%; right: 5%; animation-delay: 3s; }
   .bg-orbs span:nth-child(3) { background: #00e5ff; bottom: 5%; left: 40%; animation-delay: 6s; }
-
   @keyframes float {
     0%, 100% { transform: translate(0,0) scale(1); }
     50% { transform: translate(30px,-30px) scale(1.1); }
   }
-
-  .container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 480px;
-    text-align: center;
-  }
-
-  .profile-card {
-    perspective: 1200px;
-    margin-bottom: 35px;
-  }
+  .container { position: relative; z-index: 2; width: 100%; max-width: 480px; text-align: center; }
+  .profile-card { perspective: 1200px; margin-bottom: 35px; }
   .profile-inner {
-    background: rgba(20, 20, 35, 0.55);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 24px;
-    padding: 30px 20px;
-    box-shadow:
-      0 20px 60px rgba(0,0,0,0.6),
-      inset 0 1px 0 rgba(255,255,255,0.15);
-    transform-style: preserve-3d;
-    transition: transform 0.4s ease;
+    background: rgba(20,20,35,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; padding: 30px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.15);
+    transform-style: preserve-3d; transition: transform 0.4s ease;
     animation: cardFloat 6s ease-in-out infinite;
   }
   @keyframes cardFloat {
     0%,100% { transform: translateY(0) rotateX(0deg); }
     50% { transform: translateY(-8px) rotateX(2deg); }
   }
-  .profile-inner:hover {
-    transform: translateY(-10px) rotateX(6deg) rotateY(-6deg);
-  }
-
+  .profile-inner:hover { transform: translateY(-10px) rotateX(6deg) rotateY(-6deg); }
   .avatar {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    margin: 0 auto 15px;
+    width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 15px;
     background: linear-gradient(135deg, #ff2d6f, #7c3aed, #00e5ff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 38px;
-    font-weight: 800;
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; font-weight: 800; color: #fff;
+    box-shadow: 0 10px 30px rgba(124,58,237,0.6);
     border: 3px solid rgba(255,255,255,0.2);
   }
-
   h1 {
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px;
+    margin-bottom: 6px; text-shadow: 0 4px 20px rgba(0,0,0,0.6);
   }
-  .subtitle {
-    color: rgba(255,255,255,0.7);
-    font-size: 0.85rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-
-  .links {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    perspective: 1000px;
-  }
-
+  .subtitle { color: rgba(255,255,255,0.7); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+  .links { display: flex; flex-direction: column; gap: 18px; perspective: 1000px; }
   .link-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 18px 22px;
-    text-decoration: none;
-    border-radius: 18px;
-    color: #fff;
-    font-weight: 600;
-    font-size: 1rem;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    position: relative; display: flex; align-items: center; gap: 15px;
+    padding: 18px 22px; text-decoration: none; border-radius: 18px;
+    color: #fff; font-weight: 600; font-size: 1rem;
+    background: rgba(255,255,255,0.08); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
     border: 1px solid rgba(255,255,255,0.18);
-    box-shadow:
-      0 10px 25px rgba(0,0,0,0.5),
-      inset 0 1px 0 rgba(255,255,255,0.25);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
     transform-style: preserve-3d;
-    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
     overflow: hidden;
   }
-
   .link-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
+    content: ""; position: absolute; inset: 0;
     background: linear-gradient(135deg, var(--c1), var(--c2));
-    opacity: 0.9;
-    z-index: -1;
-    transition: opacity 0.3s;
+    opacity: 0.9; z-index: -1; transition: opacity 0.3s;
   }
-
   .link-btn::after {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
+    content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
     background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
-    transform: rotate(25deg) translateX(-100%);
-    transition: transform 0.6s;
+    transform: rotate(25deg) translateX(-100%); transition: transform 0.6s;
   }
-  .link-btn:hover::after {
-    transform: rotate(25deg) translateX(100%);
-  }
-
+  .link-btn:hover::after { transform: rotate(25deg) translateX(100%); }
   .link-btn:hover {
     transform: translateY(-6px) rotateX(8deg) scale(1.03);
-    box-shadow:
-      0 20px 45px rgba(0,0,0,0.6),
-      0 0 25px var(--glow);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.6), 0 0 25px var(--glow);
   }
-  .link-btn:active {
-    transform: translateY(-2px) scale(0.99);
-  }
-
+  .link-btn:active { transform: translateY(-2px) scale(0.99); }
   .icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.35);
-    font-size: 22px;
-    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.35); font-size: 22px; flex-shrink: 0;
     box-shadow: inset 0 2px 6px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);
   }
-
-  .text-wrap {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    flex: 1;
-  }
-  .text-wrap .title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-  .text-wrap .desc {
-    font-size: 0.75rem;
-    font-weight: 400;
-    opacity: 0.85;
-    letter-spacing: 0.5px;
-  }
-  .arrow {
-    font-size: 1.3rem;
-    opacity: 0.9;
-    transition: transform 0.3s;
-  }
-  .link-btn:hover .arrow {
-    transform: translateX(6px);
-  }
-
+  .text-wrap { display: flex; flex-direction: column; text-align: left; flex: 1; }
+  .text-wrap .title { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.3px; }
+  .text-wrap .desc { font-size: 0.75rem; font-weight: 400; opacity: 0.85; letter-spacing: 0.5px; }
+  .arrow { font-size: 1.3rem; opacity: 0.9; transition: transform 0.3s; }
+  .link-btn:hover .arrow { transform: translateX(6px); }
   .btn-wimdutt { --c1: #ff2d6f; --c2: #ff8a00; --glow: rgba(255,45,111,0.7); }
   .btn-broxxa  { --c1: #7c3aed; --c2: #2563eb; --glow: rgba(124,58,237,0.7); }
   .btn-wa      { --c1: #25d366; --c2: #128c7e; --glow: rgba(37,211,102,0.7); }
-
-  .footer {
-    margin-top: 30px;
-    color: rgba(255,255,255,0.55);
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-  }
-  .footer span {
-    color: #fff;
-    font-weight: 600;
-  }
-
+  .footer { margin-top: 30px; color: rgba(255,255,255,0.55); font-size: 0.75rem; letter-spacing: 1px; }
+  .footer span { color: #fff; font-weight: 600; }
   @media (max-width: 420px) {
     .profile-inner { padding: 24px 15px; }
     .link-btn { padding: 15px 16px; }
@@ -255,9 +112,7 @@
 </head>
 <body>
 
-  <div class="bg-orbs">
-    <span></span><span></span><span></span>
-  </div>
+  <div class="bg-orbs"><span></span><span></span><span></span></div>
 
   <div class="container">
     <div class="profile-card">
@@ -277,7 +132,6 @@
         </div>
         <span class="arrow">➜</span>
       </a>
-
       <a href="https://sociabuzz.com/alzbrutal/tribe" target="_blank" rel="noopener" class="link-btn btn-broxxa">
         <div class="icon">🔥</div>
         <div class="text-wrap">
@@ -286,7 +140,6 @@
         </div>
         <span class="arrow">➜</span>
       </a>
-
       <a href="https://whatsapp.com/channel/0029VbDkuvvDjiOfxvsI2S25" target="_blank" rel="noopener" class="link-btn btn-wa">
         <div class="icon">💬</div>
         <div class="text-wrap">
@@ -300,108 +153,98 @@
     <div class="footer">© <span>PARKER NE</span></div>
   </div>
 
-  <!-- ==========================================================
+  <!-- =========================================================
        AUDIO BACKSOUND — AUTO PLAY • LOOP • TIDAK BISA DI-MUTE
-       ========================================================== -->
+       ========================================================= -->
   <audio id="bgm"
-         src="https://img.pixelvault.dev/playground/tmp_64vaw66kyvge.m4a"
+         src="https://i.top4top.io/m_4013n7t2a0.mp3"
          loop
          preload="auto"
          playsinline
+         webkit-playsinline
          autoplay></audio>
 
   <script>
   (function () {
     const bgm = document.getElementById('bgm');
 
-    /* 1) Pastikan loop & autoplay selalu aktif */
-    bgm.loop     = true;
-    bgm.autoplay = true;
-    bgm.preload  = 'auto';
-
-    /* 2) Kunci volume = 1.0 dan muted = false (anti mute) */
-    try {
-      Object.defineProperty(bgm, 'volume', {
-        configurable: false,
-        get: function () { return 1.0; },
-        set: function () {}   // setter diblokir
-      });
-    } catch (e) { bgm.volume = 1.0; }
-
-    try {
-      Object.defineProperty(bgm, 'muted', {
-        configurable: false,
-        get: function () { return false; },
-        set: function () {}   // setter diblokir
-      });
-    } catch (e) { bgm.muted = false; }
-
-    /* 3) Blokir pause() — kalau dipanggil, langsung play lagi */
-    try {
-      bgm.pause = function () {
-        if (bgm.paused) bgm.play().catch(function(){});
-      };
-    } catch (e) {}
-
-    /* 4) Fungsi inti untuk memaksa lagu jalan */
-    function forcePlay() {
-      try { bgm.muted = false; } catch (e) {}
+    /* ---------- PLAY: paksa jalan ---------- */
+    function playNow() {
+      try {
+        bgm.muted  = false;   // unmute
+        bgm.volume = 1.0;     // volume full
+      } catch (e) {}
       if (bgm.paused) {
         const p = bgm.play();
-        if (p && typeof p.then === 'function') p.catch(function(){});
+        if (p && typeof p.catch === 'function') {
+          p.catch(function (err) {
+            console.warn('[BGM] play() ditolak browser:', err && err.message);
+          });
+        }
       }
     }
 
-    /* 5) Coba autoplay langsung saat halaman dibuka */
-    forcePlay();
+    /* ---------- 1. Coba langsung saat halaman dibuka ---------- */
+    playNow();
 
-    /* 6) Coba lagi saat DOM siap & saat load */
-    document.addEventListener('DOMContentLoaded', forcePlay);
-    window.addEventListener('load', function () {
-      forcePlay();
-      try { bgm.load(); } catch (e) {}
-      forcePlay();
-    });
-    window.addEventListener('pageshow', forcePlay);
+    /* ---------- 2. Coba lagi setiap event audio siap ---------- */
+    ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough']
+      .forEach(function (ev) { bgm.addEventListener(ev, playNow); });
 
-    /* 7) Retry interval — coba terus sampai berhasil */
-    setInterval(forcePlay, 250);
-
-    /* 8) Semua interaksi user → paksa play */
-    ['click','touchstart','pointerdown','keydown','scroll','wheel']
+    /* ---------- 3. SEMUA interaksi user → paksa play ---------- */
+    ['click', 'touchstart', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchmove']
       .forEach(function (ev) {
-        document.addEventListener(ev, forcePlay, { passive: true, capture: true });
-        window.addEventListener(ev, forcePlay, { passive: true, capture: true });
+        document.addEventListener(ev, playNow, { passive: true, capture: true });
+        window.addEventListener(ev, playNow, { passive: true, capture: true });
       });
 
-    /* 9) Klik link → pastikan lagu tetap jalan setelah pindah tab */
+    /* ---------- 4. Klik link → paksa play (biar lagu tetap on) ---------- */
     document.querySelectorAll('.link-btn').forEach(function (a) {
       a.addEventListener('click', function () {
-        forcePlay();
-        setTimeout(forcePlay, 300);
-        setTimeout(forcePlay, 1000);
-        setTimeout(forcePlay, 2500);
+        playNow();
+        setTimeout(playNow, 300);
+        setTimeout(playNow, 1000);
       });
     });
 
-    /* 10) Balik ke tab → lanjutkan lagu */
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) forcePlay();
+    /* ---------- 5. Kalau audio berhenti tiba-tiba → lanjutkan ---------- */
+    bgm.addEventListener('pause', function () {
+      if (bgm.ended) return;
+      setTimeout(playNow, 50);
     });
-    window.addEventListener('focus', forcePlay);
 
-    /* 11) Kalau audio berhenti tiba-tiba → restart */
-    bgm.addEventListener('pause', function () { setTimeout(forcePlay, 50); });
-    bgm.addEventListener('ended', function () { bgm.currentTime = 0; forcePlay(); });
-    bgm.addEventListener('stalled', forcePlay);
-    bgm.addEventListener('suspend', forcePlay);
-    bgm.addEventListener('waiting', forcePlay);
-    bgm.addEventListener('error', function () { try { bgm.load(); } catch(e){} forcePlay(); });
+    /* ---------- 6. Backup loop: kalau 'ended' tetap terpicu ---------- */
+    bgm.addEventListener('ended', function () {
+      try { bgm.currentTime = 0; } catch (e) {}
+      playNow();
+    });
 
-    /* 12) Kunci kontrol Media Session (mobile notification) */
+    /* ---------- 7. Enforcement tiap 300ms (anti-mute & anti-pause) ---------- */
+    setInterval(function () {
+      try {
+        if (bgm.muted) bgm.muted = false;
+        if (Math.abs(bgm.volume - 1) > 0.001) bgm.volume = 1.0;
+      } catch (e) {}
+      if (bgm.paused && bgm.readyState >= 2) playNow();
+    }, 300);
+
+    /* ---------- 8. Balik ke tab → lanjutkan lagu ---------- */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) playNow();
+    });
+    window.addEventListener('focus', playNow);
+
+    /* ---------- 9. Log error kalau URL audio bermasalah ---------- */
+    bgm.addEventListener('error', function () {
+      const c = bgm.error ? bgm.error.code : '?';
+      console.error('[BGM] Audio gagal dimuat. Kode error:', c,
+        '→ Cek URL di browser: ', bgm.src);
+    });
+
+    /* ---------- 10. Lock kontrol Media Session (mobile notification) ---------- */
     if ('mediaSession' in navigator) {
       try {
-        navigator.mediaSession.setActionHandler('pause', forcePlay);
+        navigator.mediaSession.setActionHandler('pause', playNow);
       } catch (e) {}
     }
 
