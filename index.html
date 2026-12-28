@@ -168,84 +168,129 @@
   (function () {
     const bgm = document.getElementById('bgm');
 
-    /* ---------- PLAY: paksa jalan ---------- */
-    function playNow() {
+    /* ================= FUNGSI INTI ================= */
+    function forcePlay() {
       try {
-        bgm.muted  = false;   // unmute
-        bgm.volume = 1.0;     // volume full
+        bgm.muted  = false;
+        bgm.volume = 1.0;
       } catch (e) {}
       if (bgm.paused) {
         const p = bgm.play();
         if (p && typeof p.catch === 'function') {
           p.catch(function (err) {
-            console.warn('[BGM] play() ditolak browser:', err && err.message);
+            console.warn('[BGM] play() rejected:', err && err.message);
           });
         }
       }
     }
 
-    /* ---------- 1. Coba langsung saat halaman dibuka ---------- */
-    playNow();
+    /* ================= PRELOAD AGRESIF ================= */
+    try { bgm.load(); } catch (e) {}
 
-    /* ---------- 2. Coba lagi setiap event audio siap ---------- */
+    /* ================= AUTO PLAY SAAT HALAMAN DIBUKA ================= */
+    forcePlay();
     ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough']
-      .forEach(function (ev) { bgm.addEventListener(ev, playNow); });
+      .forEach(function (ev) { bgm.addEventListener(ev, forcePlay); });
 
-    /* ---------- 3. SEMUA interaksi user → paksa play ---------- */
+    /* ================= SEMUA INTERAKSI USER → PAKSA PLAY ================= */
     ['click', 'touchstart', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchmove']
       .forEach(function (ev) {
-        document.addEventListener(ev, playNow, { passive: true, capture: true });
-        window.addEventListener(ev, playNow, { passive: true, capture: true });
+        document.addEventListener(ev, forcePlay, { passive: true, capture: true });
       });
 
-    /* ---------- 4. Klik link → paksa play (biar lagu tetap on) ---------- */
+    /* ================= ⭐ LINK CLICK: PLAY DULU, BARU NAVIGATE ⭐ ================= */
     document.querySelectorAll('.link-btn').forEach(function (a) {
-      a.addEventListener('click', function () {
-        playNow();
-        setTimeout(playNow, 300);
-        setTimeout(playNow, 1000);
-      });
+
+      /* Pointerdown = trigger paling awal (sebelum click) */
+      a.addEventListener('pointerdown', function () {
+        try {
+          bgm.muted  = false;
+          bgm.volume = 1.0;
+          bgm.play().catch(function(){});
+        } catch (e) {}
+      }, true);
+
+      /* Click = handle navigasi manual setelah audio start */
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const href   = a.getAttribute('href');
+        const target = a.getAttribute('target') || '_self';
+
+        /* 1) Force unmute + play SYNCHRONOUS (user gesture aktif) */
+        try {
+          bgm.muted  = false;
+          bgm.volume = 1.0;
+        } catch (err) {}
+
+        const playPromise = bgm.play();
+
+        /* 2) Fungsi navigasi */
+        const navigate = function () {
+          if (target === '_blank') {
+            const w = window.open(href, '_blank', 'noopener');
+            if (w) w.opener = null;
+          } else {
+            window.location.href = href;
+          }
+        };
+
+        /* 3) Tunggu audio mulai (atau max 200ms), lalu navigate */
+        if (playPromise && typeof playPromise.then === 'function') {
+          Promise.race([
+            playPromise,
+            new Promise(function (resolve) { setTimeout(resolve, 200); })
+          ]).then(navigate).catch(navigate);
+        } else {
+          setTimeout(navigate, 150);
+        }
+
+        /* 4) Retry play setelah navigasi (jaga-jaga) */
+        [50, 200, 500, 1000, 2000].forEach(function (t) {
+          setTimeout(forcePlay, t);
+        });
+
+      }, true); // capture phase
+
     });
 
-    /* ---------- 5. Kalau audio berhenti tiba-tiba → lanjutkan ---------- */
+    /* ================= ANTI PAUSE / ANTI MUTE ================= */
     bgm.addEventListener('pause', function () {
-      if (bgm.ended) return;
-      setTimeout(playNow, 50);
+      if (!bgm.ended) setTimeout(forcePlay, 50);
     });
-
-    /* ---------- 6. Backup loop: kalau 'ended' tetap terpicu ---------- */
     bgm.addEventListener('ended', function () {
       try { bgm.currentTime = 0; } catch (e) {}
-      playNow();
+      forcePlay();
     });
 
-    /* ---------- 7. Enforcement tiap 300ms (anti-mute & anti-pause) ---------- */
+    /* Enforcement tiap 300ms */
     setInterval(function () {
       try {
         if (bgm.muted) bgm.muted = false;
         if (Math.abs(bgm.volume - 1) > 0.001) bgm.volume = 1.0;
       } catch (e) {}
-      if (bgm.paused && bgm.readyState >= 2) playNow();
+      if (bgm.paused && bgm.readyState >= 2) forcePlay();
     }, 300);
 
-    /* ---------- 8. Balik ke tab → lanjutkan lagu ---------- */
+    /* ================= RESUME SETELAH TAB BERPINDAH ================= */
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) playNow();
+      if (!document.hidden) forcePlay();
     });
-    window.addEventListener('focus', playNow);
+    window.addEventListener('focus', function () {
+      forcePlay();
+      setTimeout(forcePlay, 200);
+      setTimeout(forcePlay, 500);
+    });
 
-    /* ---------- 9. Log error kalau URL audio bermasalah ---------- */
+    /* ================= LOG ERROR ================= */
     bgm.addEventListener('error', function () {
-      const c = bgm.error ? bgm.error.code : '?';
-      console.error('[BGM] Audio gagal dimuat. Kode error:', c,
-        '→ Cek URL di browser: ', bgm.src);
+      console.error('[BGM] Audio gagal dimuat. Kode:', bgm.error && bgm.error.code,
+        '| URL:', bgm.src);
     });
 
-    /* ---------- 10. Lock kontrol Media Session (mobile notification) ---------- */
+    /* ================= MEDIA SESSION LOCK ================= */
     if ('mediaSession' in navigator) {
-      try {
-        navigator.mediaSession.setActionHandler('pause', playNow);
-      } catch (e) {}
+      try { navigator.mediaSession.setActionHandler('pause', forcePlay); } catch (e) {}
     }
 
   })();
